@@ -93,6 +93,31 @@ export default function Work() {
                     </li>
                   ))}
                 </ul>
+
+                {(p.link || p.repo) && (
+                  <div className="mt-5 flex flex-wrap gap-4">
+                    {p.link && (
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-signal hover:underline"
+                      >
+                        Live demo ↗
+                      </a>
+                    )}
+                    {p.repo && (
+                      <a
+                        href={p.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-steel hover:underline"
+                      >
+                        Source ↗
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* screenshots */}

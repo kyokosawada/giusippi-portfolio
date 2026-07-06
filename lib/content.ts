@@ -66,6 +66,8 @@ export type Project = {
   highlights: string[];
   stack: string[];
   badge?: string;
+  link?: string; // live demo URL
+  repo?: string; // public source URL
   images?: string[]; // files in public/shots/ — first is the main shot
   phone?: boolean; // portrait phone screenshots → show as a scroll strip
 };
@@ -99,6 +101,25 @@ export const projects: Project[] = [
       "/shots/uprank-builder.jpeg",
       "/shots/uprank-portal.png",
     ],
+  },
+  {
+    id: "rag-coach",
+    name: "AI Transformation Coach",
+    kicker: "RAG demo · live",
+    role: "Solo — design, build, deploy",
+    summary:
+      "An AI coach that answers only from a curated content library — retrieval-augmented generation over a vector database, with every answer citing the source it drew from. It recommends practices, generates journal prompts, and refuses anything outside its library instead of making things up.",
+    highlights: [
+      "RAG over a pgvector database — answers grounded in the source docs, with citations shown in the UI",
+      "Tool-using agent picks between searching the library, recommending a practice, or generating a journal prompt",
+      "Refuses off-topic questions instead of hallucinating — the grounding is visible, not just claimed",
+      "Gemini through its OpenAI-compatible API, so the model provider is swappable in one line",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "pgvector", "Gemini", "RAG"],
+    badge: "Live demo",
+    link: "https://rag-coach-apa.netlify.app",
+    repo: "https://github.com/kyokosawada/rag-coach",
+    images: ["/shots/rag-coach-convo.png", "/shots/rag-coach-welcome.png"],
   },
   {
     id: "solaire-cfm",
