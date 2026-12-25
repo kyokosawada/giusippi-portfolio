@@ -35,11 +35,11 @@ export default function Work() {
         <Reveal>
           <span className="label text-signal">Selected work</span>
           <h2 className="mt-4 max-w-2xl text-4xl font-bold sm:text-5xl">
-            Systems I&apos;ve built and run.
+            Systems I&apos;ve built.
           </h2>
           <p className="mt-5 max-w-xl text-steel">
-            Owned end to end. Client code is confidential — I can walk you
-            through it and share screenshots; Mystica is live on Google Play.
+            Client code is private, so ask me and I&apos;ll walk you through it
+            on a call.
           </p>
         </Reveal>
 
@@ -94,29 +94,15 @@ export default function Work() {
                   ))}
                 </ul>
 
-                {(p.link || p.repo) && (
-                  <div className="mt-5 flex flex-wrap gap-4">
-                    {p.link && (
-                      <a
-                        href={p.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-signal hover:underline"
-                      >
-                        Live demo ↗
-                      </a>
-                    )}
-                    {p.repo && (
-                      <a
-                        href={p.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-steel hover:underline"
-                      >
-                        Source ↗
-                      </a>
-                    )}
-                  </div>
+                {p.link && (
+                  <a
+                    href={p.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-block font-mono text-[0.72rem] uppercase tracking-[0.1em] text-signal hover:underline"
+                  >
+                    {p.link.label} ↗
+                  </a>
                 )}
               </div>
 

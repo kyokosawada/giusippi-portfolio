@@ -34,7 +34,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-steel-2/70 sm:flex-row sm:justify-between">
-          <span>Built with Next.js · Supabase · Netlify · Claude Code</span>
+          <span>Built with Next.js · Tailwind CSS · Netlify · Claude Code</span>
           <span>© 2026 {profile.name}</span>
         </div>
       </div>
