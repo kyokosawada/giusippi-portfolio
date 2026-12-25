@@ -16,7 +16,8 @@ export default function Header() {
       // Read from the still page: on a return, this runs before the pieces are there.
       const stage = document.querySelector<HTMLElement>("[data-moving] .stage");
       const scene = stage?.querySelector<HTMLElement>("[data-scene]");
-      const past = y > (stage && scene ? stage.offsetHeight - parseFloat(getComputedStyle(stage).paddingBottom) - scene.offsetHeight : 70);
+      // The last scene can rest part of a pixel past its rounded place, so it gets two pixels.
+      const past = y > (stage && scene ? stage.offsetHeight - parseFloat(getComputedStyle(stage).paddingBottom) - scene.offsetHeight + 2 : 70);
       bar.current?.classList.toggle("solid", past);
       bar.current?.classList.toggle("away", past && y > last);
       last = y;

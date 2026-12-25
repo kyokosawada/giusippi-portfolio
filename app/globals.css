@@ -203,6 +203,12 @@ h1, h2 {
 /* The pin is this much taller than a scene, and would slide up over the last one. */
 [data-moving] .stage { padding-bottom: calc(100lvh - 100svh); }
 
+/* iPhone Safari shows more page under its bottom bar than 100lvh counts, so the
+   last scene's colour runs on past it. Only iPhones and iPads know this property. */
+@supports (-webkit-touch-callout: none) {
+  [data-moving] .stage { padding-bottom: calc(100lvh - 100svh + 90px); }
+}
+
 .sc {
   position: relative;
   min-height: var(--H);
