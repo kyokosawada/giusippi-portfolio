@@ -53,7 +53,7 @@ export const layers: Layer[] = [
     id: "delivery",
     name: "Delivery",
     capability: "Deploy, monitor, back up — and keep the whole thing running.",
-    tech: ["Netlify", "Vercel", "GitOps"],
+    tech: ["Netlify", "Vercel", "Linux"],
   },
 ];
 
@@ -66,32 +66,68 @@ export type Project = {
   highlights: string[];
   stack: string[];
   badge?: string;
-  link?: string; // live demo URL
-  repo?: string; // public source URL
+  link?: { href: string; label: string };
   images?: string[]; // files in public/shots/ — first is the main shot
   phone?: boolean; // portrait phone screenshots → show as a scroll strip
 };
 
 export const projects: Project[] = [
   {
+    id: "lockjaw-chat",
+    name: "Lock Jaw Store Chat",
+    kicker: "AI chat · live on the store",
+    role: "Developer, chat and comment replies",
+    summary:
+      "An AI chat on the online store of an Australian ladder safety brand. It answers shoppers only from a checked fact sheet, plus live price and stock, and hands over to a person when it cannot answer.",
+    highlights: [
+      "Code checks every message before the model sees it and every reply before the shopper does",
+      "Safety questions get fixed wording that the model cannot change",
+      "Also built and tested: automatic replies to Facebook and Instagram comments. The AI only picks from replies Lock Jaw approved, and complaints, injuries and orders go to staff",
+    ],
+    stack: ["Node", "OpenAI", "Claude", "SQLite", "Shopify", "Meta APIs", "Linux"],
+    badge: "Chat live",
+    link: { href: "https://www.lockjawladdergrip.com.au", label: "Live store" },
+    images: ["/shots/lockjaw-chat.png"],
+  },
+  {
+    id: "lockjaw-crm",
+    name: "Lock Jaw Staff CRM",
+    kicker: "Private CRM · used by staff",
+    role: "Developer",
+    summary:
+      "The private CRM Lock Jaw staff use for leads, distributors, follow-ups and stock. The screenshots show made-up data.",
+    highlights: [
+      "Files emails from the company inbox under the right business",
+      "Staff can connect Claude or ChatGPT under their own login, to look things up but not change them",
+      "Every sign-in needs a password and a code from an authenticator app",
+      "Reads Xero, and only logins with access can open those pages",
+    ],
+    stack: ["Node", "SQLite", "Gmail API", "Xero API", "MCP", "Linux"],
+    badge: "Private",
+    images: [
+      "/shots/lockjaw-crm-leads.png",
+      "/shots/lockjaw-crm-record.png",
+      "/shots/lockjaw-crm-follow-ups.png",
+    ],
+  },
+  {
     id: "uprank",
     name: "UpRank Lead Manager",
-    kicker: "Solo build · live in production",
-    role: "Sole engineer — design, build, run",
+    kicker: "Lead and client platform",
+    role: "Main developer",
     summary:
-      "A lead-generation and SEO platform for trades businesses: client onboarding, automated Google Business Profile management, AI review replies, a WordPress site builder, and reporting — all in one portal.",
+      "A lead and client platform for Australian trades businesses: client onboarding, Google Business Profile posting, AI review replies, a website builder and reporting, all in one portal.",
     highlights: [
-      "Automated Google Business Profile posting, media, and ledger reconciliation",
-      "AI-generated review replies and content, wired through OpenAI",
-      "Domain, DNS, cPanel and WordPress provisioning automated end to end",
-      "Background job queue and pipeline driving the recurring work",
+      "Built most of the lead handling, client onboarding and website builder",
+      "Automated Google Business Profile posting, with checks against what was really published",
+      "Automated domain, DNS, cPanel and WordPress setup through background jobs",
+      "AI-written review replies and content through OpenAI",
     ],
     stack: [
       "Next.js",
       "TypeScript",
       "Supabase",
       "Postgres",
-      "Serverless",
       "Google APIs",
       "OpenAI",
       "Playwright",
@@ -103,29 +139,32 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "rag-coach",
-    name: "AI Transformation Coach",
-    kicker: "RAG demo · live",
-    role: "Solo — design, build, deploy",
+    id: "maxim",
+    name: "Maxim",
+    kicker: "iPhone card scanner",
+    role: "Developer, app and card data",
     summary:
-      "An AI coach that answers only from a curated content library — retrieval-augmented generation over a vector database, with every answer citing the source it drew from. It recommends practices, generates journal prompts, and refuses anything outside its library instead of making things up.",
+      "An iPhone app that recognises trading cards with the camera, without a connection. Testers use it through Apple's TestFlight.",
     highlights: [
-      "RAG over a pgvector database — answers grounded in the source docs, with citations shown in the UI",
-      "Tool-using agent picks between searching the library, recommending a practice, or generating a journal prompt",
-      "Refuses off-topic questions instead of hallucinating — the grounding is visible, not just claimed",
-      "Gemini through its OpenAI-compatible API, so the model provider is swappable in one line",
+      "Matches One Piece, Pokemon, Riftbound, Lorcana and Gundam cards on the phone itself",
+      "Reads the grader and grade from the label of graded cards, and asks when it cannot read them",
+      "A Python pipeline refreshes card data and prices every day",
     ],
-    stack: ["Next.js", "TypeScript", "Supabase", "pgvector", "Gemini", "RAG"],
-    badge: "Live demo",
-    link: "https://rag-coach-apa.netlify.app",
-    repo: "https://github.com/kyokosawada/rag-coach",
-    images: ["/shots/rag-coach-convo.png", "/shots/rag-coach-welcome.png"],
+    stack: ["Swift", "SwiftUI", "Vision", "Python"],
+    badge: "TestFlight",
+    phone: true,
+    images: [
+      "/shots/maxim-graded.png",
+      "/shots/maxim-history.png",
+      "/shots/maxim-collection.png",
+      "/shots/maxim-grade.png",
+    ],
   },
   {
     id: "solaire-cfm",
-    name: "Solaire — Cash Float Management",
+    name: "Solaire Cash Float Management",
     kicker: "Regulated financial system",
-    role: "Engineer — access control & backend",
+    role: "Engineer at Exist Software Labs, access control and backend",
     summary:
       "Cash handling for a casino floor: float bags, counts, and cage operations, governed by strict role-based permissions and a complete audit trail.",
     highlights: [
@@ -136,24 +175,24 @@ export const projects: Project[] = [
     stack: ["Spring Boot", "Java", "Keycloak", "Postgres", "Angular"],
     images: [
       "/shots/solaire-templates.png",
-      "/shots/solaire-roles.png",
+      "/shots/solaire-access.png",
       "/shots/solaire-reports.png",
     ],
   },
   {
     id: "mystica",
     name: "Mystica",
-    kicker: "Shipped on Google Play",
-    role: "Solo — architecture to release",
+    kicker: "Android app",
+    role: "Developer, app and backend",
     summary:
-      "An AI tarot & divination Android app: GPT-4-powered personalized readings, real-time camera-based palm analysis, and a freemium subscription — taken from architecture through Play Store release and maintenance.",
+      "A tarot and palm reading app for Android. AI writes the readings, and the in-app camera takes the palm photo.",
     highlights: [
-      "GPT-4 readings plus real-time AI image analysis via CameraX and Firebase Cloud Functions",
-      "Offline-first Room database with Firestore cloud sync",
-      "Subscriptions with Google Play Billing; GDPR-compliant auth via Firebase",
+      "GPT-3.5 writes the tarot readings and GPT-4o reads the palm photos, all through Firebase Cloud Functions",
+      "Readings stay in a Room database on the phone and sync to Firestore",
+      "Subscriptions with Google Play Billing, checked on the server",
     ],
-    stack: ["Kotlin", "Jetpack Compose", "Firebase", "GPT-4", "CameraX"],
-    badge: "Live on Google Play",
+    stack: ["Kotlin", "Jetpack Compose", "Firebase", "OpenAI", "CameraX"],
+    badge: "Android",
     phone: true,
     images: [
       "/shots/mystica-home.png",
@@ -162,31 +201,6 @@ export const projects: Project[] = [
       "/shots/mystica-reading.png",
       "/shots/mystica-spread.png",
     ],
-  },
-  {
-    id: "slack-assistant",
-    name: "Slack AI Assistant",
-    kicker: "Conversational agent · in development",
-    role: "Solo — design & build",
-    summary:
-      "A Slack bot you chat with in plain English. It reasons with Google Gemini and acts across Gmail and Calendar — searching and drafting email, checking the schedule, booking meetings — and always asks before doing anything irreversible.",
-    highlights: [
-      "Tool-using agent loop: Gemini picks a tool, the bot runs it and feeds the result back until the task is done",
-      "Six tools across Gmail and Calendar — search, read, send, list events, find free time, create event",
-      "Send and book actions gated behind a Slack confirm button — nothing irreversible without an explicit OK",
-      "Slack Bolt over Socket Mode — a persistent WebSocket, no public URL, runs anywhere",
-    ],
-    stack: [
-      "TypeScript",
-      "Node",
-      "Slack Bolt",
-      "Gemini",
-      "Gmail API",
-      "Google Calendar",
-      "OAuth",
-    ],
-    badge: "In development",
-    images: ["/shots/slack-booking.png", "/shots/slack-email-search.png"],
   },
 ];
 
@@ -208,17 +222,24 @@ export const pillars = [
 
 export const experience = [
   {
-    role: "Freelance Full-stack Engineer",
+    role: "Software Engineer",
+    org: "Lock Jaw",
+    period: "Sep 2026 - Present",
+    body: "Built the AI chat on their online store, the private CRM their staff use, and an automatic reply service for Facebook and Instagram comments.",
+    tech: ["Node", "SQLite", "LLM APIs", "Linux"],
+  },
+  {
+    role: "Main Developer",
     org: "UpRank Lead Manager",
-    period: "Jan 2026 — Present",
-    body: "Sole engineer on a lead-generation & SEO platform — client portal, automations, and third-party integrations, built on Next.js + Supabase.",
+    period: "2026",
+    body: "Main developer on a lead and client platform for Australian trades businesses, with a client portal, automations and third-party integrations, built on Next.js and Supabase.",
     tech: ["Next.js", "Supabase", "TypeScript", "Automations"],
   },
   {
     role: "Software Engineer",
     org: "Exist Software Labs",
     period: "2025",
-    body: "Built enterprise systems for clients: casino cash-float management (Solaire), government permits (MACEA), and HR systems — Spring Boot with Keycloak role-based access and audit logging.",
+    body: "Built enterprise systems for clients: casino cash-float management (Solaire), government permits (MACEA), and HR systems. Spring Boot with Keycloak role-based access and audit logging.",
     tech: ["Spring Boot", "Java", "Keycloak", "Postgres"],
   },
 ];
