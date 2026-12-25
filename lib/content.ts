@@ -230,7 +230,8 @@ export const projects: Project[] = [
     tools: "Kotlin, Jetpack Compose, Firebase, OpenAI",
     built: [
       "AI writes each reading from the card drawn and the question asked.",
-      "Takes a palm photo in the app, and GPT-4o reads it.",
+      // The word joiner keeps a line from ending in "GPT-".
+      "Takes a palm photo in the app, and GPT-\u20604o reads it.",
       "Keeps readings on the phone and syncs them to Firestore.",
     ],
     scene: ["spread", "home", "reading"],
@@ -280,7 +281,7 @@ export type Piece = {
 export const pieces: Piece[] = [
   { picture: "chat", crop: [0.728, 0.335, 0.256, 0.567], slug: "store-chat", wide: [129, 234, 170], phone: [52, -0.42, 92], depth: 40 },
   { picture: "followUps", crop: [0.729, 0.378, 0.243, 0.127], slug: "staff-crm", wide: [498, 108, 200], depth: -30 },
-  { picture: "graded", crop: [0.08, 0.678, 0.84, 0.118], slug: "maxim", wide: [768, 106, 190], phone: [262, -0.82, 150], depth: 20 },
+  { picture: "graded", crop: [0.08, 0.678, 0.84, 0.108], slug: "maxim", wide: [768, 106, 190], phone: [262, -0.82, 150], depth: 20 },
   { picture: "home", crop: [0.24, 0.22, 0.52, 0.38], slug: "mystica", wide: [1162, 212, 132], phone: [352, -0.36, 76], depth: 50 },
   { picture: "templates", crop: [0, 0.015, 0.116, 0.47], slug: "cash-float", wide: [270, 172, 82], depth: -20 },
   { picture: "portal", crop: [0.05, 0.178, 0.436, 0.141], slug: "uprank", wide: [1002, 152, 122], phone: [178, -0.42, 96], depth: -10 },

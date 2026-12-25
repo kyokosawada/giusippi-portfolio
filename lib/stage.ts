@@ -215,8 +215,11 @@ function play(stage: HTMLElement, host: HTMLElement): (() => void) | null {
       const img = e.querySelector("img")!;
       const css = getComputedStyle(e);
       const [cw, cx, cy] = [img.style.width, img.style.left, img.style.top].map((v) => parseFloat(v) / 100);
-      const w = e.offsetWidth;
-      const h = e.offsetHeight;
+      // Unrounded: a tall picture's offset is many times the piece's height, so
+      // half a pixel lost here would slide the picture and cut its words.
+      // A hidden piece answers "auto".
+      const w = parseFloat(css.width) || 0;
+      const h = parseFloat(css.height) || 0;
       const picture = Number(img.getAttribute("width")) / Number(img.getAttribute("height"));
       const seenW = 1 / cw;
       const seenH = w ? (seenW * picture * h) / w : 1;
