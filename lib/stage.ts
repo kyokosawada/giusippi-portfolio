@@ -113,9 +113,29 @@ export function startStage(stage: HTMLElement, host: HTMLElement): () => void {
   let stop: (() => void) | null = null;
   let queued = 0;
 
+  const sections = [...stage.querySelectorAll<HTMLElement>(":scope > [data-scene]")];
+  /** The section in the middle of the screen, and how much of it is scrolled past. */
+  let place: { section: HTMLElement; past: number } | null = null;
+  const note = () => {
+    // Turning a phone scrolls the page by itself before the new layout is ready.
+    if (`${probe.offsetWidth}x${probe.offsetHeight}` !== size || queued) return;
+    const middle = window.innerHeight / 2;
+    const section = sections.find((s) => {
+      const { top, bottom } = s.getBoundingClientRect();
+      return top <= middle && bottom > middle;
+    });
+    place = section ? { section, past: -section.getBoundingClientRect().top / section.offsetHeight } : null;
+  };
+
   const restart = () => {
+    queued = 0;
     stop?.();
-    stop = still.matches ? null : play(stage, host);
+    stop = null;
+    if (place) {
+      const { top, height } = place.section.getBoundingClientRect();
+      window.scrollBy({ top: top + place.past * height, behavior: "instant" });
+    }
+    if (!still.matches) stop = play(stage, host);
     document.documentElement.toggleAttribute("data-moving", stop !== null);
   };
   // A phone's address bar changes only the height, and the layout does not follow it.
@@ -129,10 +149,12 @@ export function startStage(stage: HTMLElement, host: HTMLElement): () => void {
     queued = requestAnimationFrame(restart);
   });
   resized.observe(probe);
+  window.addEventListener("scroll", note, { passive: true });
   still.addEventListener("change", restart);
 
   return () => {
     resized.disconnect();
+    window.removeEventListener("scroll", note);
     still.removeEventListener("change", restart);
     cancelAnimationFrame(queued);
     stop?.();
@@ -145,7 +167,7 @@ function play(stage: HTMLElement, host: HTMLElement): (() => void) | null {
   const W = stage.clientWidth;
   const H = sections[0].offsetHeight;
   const shortest = Math.min(window.innerHeight, document.documentElement.clientHeight);
-  if (H < 540 || shortest > H * 1.35 || sections.some((s) => Math.abs(s.offsetHeight - H) > 1)) return null;
+  if (H < 530 || shortest > H * 1.35 || sections.some((s) => Math.abs(s.offsetHeight - H) > 1)) return null;
 
   const phone = matchMedia("(max-width: 760px)").matches;
   const u = parseFloat(getComputedStyle(sections[1].querySelector(".so")!).borderTopLeftRadius) / 14 || 1;
@@ -489,6 +511,14 @@ function play(stage: HTMLElement, host: HTMLElement): (() => void) | null {
     );
   }
 
+  // A press would leave the focus on a copy, which screen readers cannot see.
+  pin.addEventListener(
+    "mousedown",
+    (e) => {
+      if (layers.some((l) => l.contains(e.target as Node))) e.preventDefault();
+    },
+    on,
+  );
   pin.addEventListener(
     "click",
     (e) => {

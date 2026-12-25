@@ -746,6 +746,8 @@ textarea { min-height: calc(110 * var(--u)); }
 
 .shots {
   display: grid;
+  /* Three phones side by side shrink on a small tablet instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(28 * var(--u));
 }
 
@@ -869,7 +871,7 @@ textarea { min-height: calc(110 * var(--u)); }
 
 /* ---- Phones on their side: too short for the pieces, which never move there ---- */
 
-@media (max-height: 539px) {
+@media (max-height: 529px) {
   .hero { padding-block: calc(70 * var(--u)) calc(30 * var(--u)); }
   .pc { display: none; }
 }
@@ -902,7 +904,7 @@ textarea { min-height: calc(110 * var(--u)); }
     --u: 1px;
     --edge: 20px;
     --sw: min(100vw - 40px, var(--sh) * 1.7);
-    --sh: clamp(200px, var(--H) - 346px, 380px);
+    --sh: clamp(190px, var(--H) - 346px, 380px);
   }
 
   .bar > * { top: 6px; }
