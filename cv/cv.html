@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Giusippi Apa - CV</title>
+    <style>
+      @font-face {
+        font-family: "Mona Sans";
+        font-weight: 200 900;
+        font-stretch: 75% 125%;
+        src: url("../app/fonts/mona-sans.woff2") format("woff2");
+      }
+      @page { size: Letter; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        width: 816px;
+        height: 1056px;
+        overflow: hidden;
+        padding: 0 54px;
+        background: #fff;
+        color: #1b1426;
+        font: 400 12.2px/1.41 "Mona Sans", system-ui, sans-serif;
+        /* Joined letters are read back as wrong words by some CV scanners. */
+        font-variant-ligatures: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      header { margin: 0 -54px; padding: 26px 54px 22px; background: #bfb2f6; }
+      h1 { font-weight: 600; font-stretch: 110%; font-size: 46px; line-height: 1; letter-spacing: -0.055em; }
+      header p { margin-top: 9px; font-weight: 500; }
+      a { color: inherit; text-decoration: none; }
+      h2 { margin-top: 11px; font-weight: 650; font-stretch: 108%; font-size: 17px; letter-spacing: -0.03em; }
+      .jb { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: 5px; }
+      h2 + .jb { margin-top: 2px; }
+      .jb.in { margin-top: 0; }
+      .jb b { font-weight: 650; font-size: 13.6px; }
+      .jb span { color: #5d5370; white-space: nowrap; }
+      ul { margin-top: 1px; padding-left: 15px; }
+      li::marker { color: #7a62d8; }
+      .sl { margin-top: 2px; }
+      .sl b { font-weight: 650; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Giusippi Maria II Apa</h1>
+      <p>Pasig City, Metro Manila, <a href="mailto:giusippi.apaii@gmail.com">giusippi.apaii@gmail.com</a>, +63 908 594 5512</p>
+    </header>
+    <h2>Experience</h2>
+    <div class="jb"><b>Lock Jaw</b><span>Remote</span></div>
+    <div class="jb in"><p>Software Engineer</p><span>Sep 2026 - Present</span></div>
+    <ul>
+      <li>Built the AI chat on the online store of an Australian ladder safety brand, live at lockjawladdergrip.com.au. It answers shoppers only from a checked fact sheet, plus live price and stock.</li>
+      <li>Wrote the checks in code that read every message before the model and every reply before the shopper. Safety questions get fixed wording, and anything the chat cannot answer goes to a person.</li>
+      <li>Built the private CRM their staff use for leads, distributors, follow-ups and stock. It files emails from the company inbox under the right business and reads Xero.</li>
+      <li>Added a sign-in that lets staff connect Claude or ChatGPT to the CRM under their own login, to look things up but not change them. Both systems run on Node.js and Linux.</li>
+      <li>Built and tested an automatic reply service for Facebook and Instagram comments. The AI only picks from replies Lock Jaw approved, and complaints, injuries and orders go to staff.</li>
+    </ul>
+    <div class="jb"><b>UpRank Lead Manager</b><span>Remote</span></div>
+    <div class="jb in"><p>Main Developer</p><span>2026</span></div>
+    <ul>
+      <li>Lead and client platform for Australian trades businesses, built on Next.js, TypeScript and Supabase.</li>
+      <li>Built most of its lead handling, client onboarding and website builder, including structured data for search engines.</li>
+      <li>Built local rank tracking on DataForSEO with geographic grid scans and monthly client reports.</li>
+      <li>Automated Google Business Profile posting and domain set-up, and connected ServiceM8 and Xero.</li>
+    </ul>
+    <div class="jb"><b>Maxim</b><span>iPhone app</span></div>
+    <div class="jb in"><p>Developer</p><span>Nov 2026 - Present</span></div>
+    <ul>
+      <li>Built an iPhone app in Swift that recognises trading cards with the camera, offline. Testers use it on TestFlight.</li>
+      <li>Reads the grade from the label of graded cards on the phone, and asks when it cannot read one. A Python pipeline refreshes card data and prices daily.</li>
+    </ul>
+    <div class="jb"><b>Mystica</b><span>Android app</span></div>
+    <div class="jb in"><p>Developer</p><span>2025</span></div>
+    <ul>
+      <li>Built a tarot and palm reading app in Kotlin and Jetpack Compose. It takes a palm photo in the app and GPT-4o reads it.</li>
+      <li>AI calls and subscription checks run on Firebase Cloud Functions. Readings sync from the phone to Firestore.</li>
+    </ul>
+    <div class="jb"><b>Exist Software Labs</b><span>Manila, Philippines</span></div>
+    <div class="jb in"><p>Software Engineer</p><span>2025</span></div>
+    <ul>
+      <li>Lead backend contributor on Solaire cash-float management for regulated casino finance, with Keycloak role-based access, permissions enforced on the server for every endpoint, and a complete audit trail.</li>
+      <li>Built features across BCC HRIS, an HR platform on Spring Boot and Angular, including new-hire signature capture.</li>
+      <li>Delivered features on Akky/Shlonak (Java 17, Spring Boot, Angular 18) and government-permit (MACEA) systems.</li>
+      <li>Led the team’s adoption of AI-assisted development, with standards for task scoping, verification and engineer sign-off.</li>
+    </ul>
+    <h2>Education</h2>
+    <div class="jb"><b>De La Salle University</b><span>Manila, Philippines</span></div>
+    <div class="jb in"><p>B.S. Computer Science, Major in Software Technology</p><span>2025</span></div>
+    <p>Thesis: Attention Ally - ITEX 2026 Gold Medal</p>
+    <h2>Skills</h2>
+    <p class="sl"><b>Frontend:</b> React, Next.js (App Router), TypeScript, Angular, Tailwind CSS, SwiftUI, Jetpack Compose</p>
+    <p class="sl"><b>Backend:</b> Node.js, Java, Spring Boot, REST APIs, webhooks, job queues</p>
+    <p class="sl"><b>Data:</b> PostgreSQL, Supabase, SQLite, Firebase, migrations, row-level security</p>
+    <p class="sl"><b>Security:</b> Keycloak, role-based access, JWT, audit logging</p>
+    <p class="sl"><b>AI:</b> OpenAI and Claude models, tool use, guardrails, Claude Code</p>
+    <p class="sl"><b>Languages:</b> TypeScript/JavaScript, Java, Python, Swift, Kotlin. Spoken: English, Tagalog</p>
+  </body>
+</html>
