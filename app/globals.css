@@ -200,6 +200,9 @@ h1, h2 {
   position: relative;
 }
 
+/* The pin is this much taller than a scene, and would slide up over the last one. */
+[data-moving] .stage { padding-bottom: calc(100lvh - 100svh); }
+
 .sc {
   position: relative;
   min-height: var(--H);
@@ -390,6 +393,14 @@ h1, h2 {
 
 .pinned:empty { display: none; }
 
+.pinned, .pin { transition: background-color 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* iPhone Safari cuts a sticky box off at its bars but shows the page behind
+   them, so the scene's colour also goes there. */
+@media (pointer: coarse) {
+  .pinned { background-color: var(--scene); }
+}
+
 /* As tall as the screen with a phone's address bar away, so nothing shows
    under it; its content keeps to the shorter screen. */
 .pin {
@@ -399,8 +410,7 @@ h1, h2 {
   overflow: hidden;
   overflow: clip;
   pointer-events: auto;
-  background-color: var(--open);
-  transition: background-color 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: var(--scene);
 }
 
 .room {

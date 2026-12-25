@@ -306,7 +306,7 @@ function play(stage: HTMLElement, host: HTMLElement): (() => void) | null {
   const paint = (i: number) => {
     if (painted === i) return;
     painted = i;
-    pin.style.backgroundColor = getComputedStyle(sections[i]).backgroundColor;
+    host.style.setProperty("--scene", getComputedStyle(sections[i]).backgroundColor);
     links.forEach((e, j) => (j === i - 1 ? e.setAttribute("aria-current", "true") : e.removeAttribute("aria-current")));
     tabs.classList.toggle("off", i === 0);
   };

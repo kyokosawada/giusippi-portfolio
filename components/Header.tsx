@@ -14,7 +14,7 @@ export default function Header() {
       if (Math.abs(y - last) < 3) return;
       // While the pieces move, nothing passes under the bar, so it stays clear.
       const pin = document.querySelector<HTMLElement>("[data-pin]");
-      const past = y > (pin ? pin.offsetHeight - window.innerHeight : 70);
+      const past = y > (pin ? pin.offsetHeight - (pin.firstElementChild as HTMLElement).offsetHeight : 70);
       bar.current?.classList.toggle("solid", past);
       bar.current?.classList.toggle("away", past && y > last);
       last = y;
